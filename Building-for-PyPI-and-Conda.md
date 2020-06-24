@@ -1,0 +1,15 @@
+Steps for tagging / releasing to PyPI and Conda
+
+```
+$ bumpversion (major|minor|patch) --tag
+$ python setup.py sdist bdist_wheel
+$ twine upload dist/*
+$ conda skeleton pypi sequence-qc
+---
+Optional fixes:
+    - Resolve ContextualVersionConflict
+    - Change "source: url" in meta.yaml to "files.pythonhosted.org/..."
+---
+$ conda build -c conda-forge -c bioconda sequence-qc
+$ anaconda upload /Users/ianjohnson/miniconda3/conda-bld/osx-64/sequence-qc-0.1.12-py37_0.tar.bz2
+```
