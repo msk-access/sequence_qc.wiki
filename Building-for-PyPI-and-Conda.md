@@ -2,6 +2,7 @@ Steps for tagging / releasing to PyPI and Conda
 
 ```
 $ bumpversion (major|minor|patch) --tag
+$ git push --tags
 $ python setup.py sdist bdist_wheel
 $ twine upload dist/*
 $ conda skeleton pypi sequence-qc
